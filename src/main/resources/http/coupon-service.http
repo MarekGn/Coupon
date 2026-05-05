@@ -1,0 +1,23 @@
+@baseUrl = http://localhost:8080
+@polishIp = 83.0.0.1
+@germanIp = 2.160.0.1
+
+### Create coupon
+POST {{baseUrl}}/api/v1/coupons
+Content-Type: application/json
+
+{
+  "code": "manual-test4",
+  "maxUsage": 2,
+  "country": "PL"
+}
+
+### Redeem coupon
+POST {{baseUrl}}/api/v1/coupons/redeem
+Content-Type: application/json
+X-Forwarded-For: {{polishIp}}
+
+{
+  "code": "manual-test4",
+  "userId": "00000000-0000-0000-0000-000000000001"
+}
